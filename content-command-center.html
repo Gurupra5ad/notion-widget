@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koinophobic Content Command Widget</title>
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --card: rgba(255,255,255,0.08);
+      --card2: rgba(255,255,255,0.12);
+      --text: #f8f8f8;
+      --muted: rgba(255,255,255,0.64);
+      --line: rgba(255,255,255,0.14);
+      --accent: #f5c84b;
+      --danger: #ff5e5e;
+      --good: #54e38e;
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 18px;
+      background:
+        radial-gradient(circle at top left, rgba(245,200,75,0.20), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(255,94,94,0.15), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .hero {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(255,255,255,0.13), rgba(255,255,255,0.05));
+      box-shadow: 0 20px 60px rgba(0,0,0,0.24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero:after {
+      content: "BEKOINOPHOBIC";
+      position: absolute;
+      right: -15px;
+      bottom: -10px;
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: -3px;
+      color: rgba(255,255,255,0.035);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 8px 0 8px;
+      font-size: clamp(28px, 6vw, 56px);
+      line-height: 0.92;
+      letter-spacing: -0.06em;
+    }
+
+    .sub {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      padding: 16px;
+      backdrop-filter: blur(12px);
+      min-height: 120px;
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-7 { grid-column: span 7; }
+    .span-12 { grid-column: span 12; }
+
+    .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .big {
+      font-size: 44px;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      line-height: 1;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .bar {
+      height: 12px;
+      width: 100%;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.10);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .bar > div {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--danger), var(--accent), var(--good));
+      width: 0;
+      transition: width .5s ease;
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+    }
+
+    .stage {
+      padding: 12px 10px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .stage strong {
+      display: block;
+      font-size: 24px;
+      letter-spacing: -0.05em;
+    }
+
+    .stage span {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      gap: 6px;
+    }
+
+    .day {
+      aspect-ratio: 1/1;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .day.done { background: rgba(84,227,142,0.80); }
+    .day.mid { background: rgba(245,200,75,0.85); }
+    .day.miss { background: rgba(255,94,94,0.65); }
+
+    .mission {
+      font-size: 24px;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      font-weight: 900;
+    }
+
+    button {
+      border: 0;
+      border-radius: 13px;
+      padding: 10px 12px;
+      background: var(--text);
+      color: #0b0b0f;
+      font-weight: 850;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+
+    .ghost {
+      background: rgba(255,255,255,0.10);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      padding: 11px 12px;
+      outline: none;
+      margin-top: 8px;
+      font: inherit;
+    }
+
+    textarea { min-height: 78px; resize: vertical; }
+
+    .idea-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .idea {
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--line);
+      color: rgba(255,255,255,0.84);
+      font-size: 13px;
+      line-height: 1.45;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .idea small {
+      color: var(--accent);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: rgba(255,255,255,0.42);
+      font-size: 11px;
+      padding: 4px;
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 12px; }
+      .span-4, .span-5, .span-7 { grid-column: span 12; }
+      .pipeline { grid-template-columns: repeat(2, 1fr); }
+      .calendar { grid-template-columns: repeat(10, 1fr); }
+      .hero:after { font-size: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Content Command Center</div>
+      <h1>Don’t live ordinary.<br/>Post the proof.</h1>
+      <p class="sub">
+        Track reels, ideas, scripts, shoots and consistency for your career + entrepreneurship creator page.
+        Edit the numbers in the CONFIG section inside this HTML file.
+      </p>
+    </section>
+
+    <section class="grid">
+      <div class="card span-4">
+        <div class="label">This Week Output</div>
+        <div class="big" id="posted">0</div>
+        <div class="pill">🎬 reels posted / weekly target</div>
+        <div class="bar"><div id="postedBar"></div></div>
+      </div>
+
+      <div class="card span-4">
+        <div class="label">Fear Meter</div>
+        <div class="big" id="fear">0%</div>
+        <div class="pill">🔥 ordinary-life pressure converted into action</div>
+        <div class="bar"><div id="fearBar"></div></div>
+      </div>
+
+      <div class="card span-4">
+        <div class="label">Creator Streak</div>
+        <div class="big" id="streak">0</div>
+        <div class="pill">⚡ days without disappearing</div>
+        <div class="bar"><div id="streakBar"></div></div>
+      </div>
+
+      <div class="card span-12">
+        <div class="label">Pipeline</div>
+        <div class="pipeline">
+          <div class="stage"><strong id="ideas">0</strong><span>Ideas</span></div>
+          <div class="stage"><strong id="scripts">0</strong><span>Scripts</span></div>
+          <div class="stage"><strong id="shot">0</strong><span>Shot</span></div>
+          <div class="stage"><strong id="editing">0</strong><span>Editing</span></div>
+          <div class="stage"><strong id="scheduled">0</strong><span>Scheduled</span></div>
+        </div>
+      </div>
+
+      <div class="card span-7">
+        <div class="label">30-Day Consistency Map</div>
+        <div class="calendar" id="calendar"></div>
+        <div class="pill">Green = posted, yellow = created, red = missed</div>
+      </div>
+
+      <div class="card span-5">
+        <div class="label">Today’s Mission</div>
+        <div class="mission" id="mission">Loading mission...</div>
+        <button onclick="newMission()">New Mission</button>
+        <button class="ghost" onclick="copyMission()">Copy</button>
+      </div>
+
+      <div class="card span-12">
+        <div class="label">Hook Vault</div>
+        <textarea id="newIdea" placeholder="Drop a reel idea or hook here... Example: 36 LPA job ah vittu startup start panren nu sonna..."></textarea>
+        <select id="ideaType">
+          <option>Harsh truth</option>
+          <option>Personal story</option>
+          <option>Career advice</option>
+          <option>Entrepreneurship reality</option>
+          <option>Koinophobia trigger</option>
+        </select>
+        <button onclick="addIdea()">Save Hook</button>
+        <div class="idea-list" id="ideaList"></div>
+      </div>
+    </section>
+
+    <div class="footer-note">Made for a creator who is allergic to average.</div>
+  </main>
+
+  <script>
+    // ============================
+    // EDIT YOUR NUMBERS HERE
+    // ============================
+    const CONFIG = {
+      weeklyTarget: 7,
+      postedThisWeek: 3,
+      fearMeter: 72,
+      creatorStreak: 5,
+      streakGoal: 30,
+      pipeline: {
+        ideas: 28,
+        scripts: 11,
+        shot: 4,
+        editing: 2,
+        scheduled: 1
+      },
+      // p = posted, c = created, m = missed, blank = not tracked yet
+      last30Days: ["p","p","c","m","p","p","p","c","m","p","p","c","p","m","p","p","p","c","p","p","m","p","c","p","p","p","c","m","p","p"]
+    };
+
+    const missions = [
+      "Post one uncomfortable truth about why people stay average.",
+      "Write 5 hooks around: job security vs life regret.",
+      "Record a raw story: the moment society called you crazy.",
+      "Turn one personal failure into a 30-second lesson.",
+      "Make one reel that attacks excuses, not people.",
+      "Create a carousel: 5 signs you are scared of your own potential.",
+      "DM 3 creators and study their best-performing hooks.",
+      "Rewrite yesterday’s idea with a more brutal first line.",
+      "Film one no-edit talking-head reel in Tamil/Thanglish.",
+      "Build one CTA that makes people comment their biggest fear."
+    ];
+
+    function setText(id, value) {
+      document.getElementById(id).textContent = value;
+    }
+
+    function setWidth(id, value) {
+      document.getElementById(id).style.width = Math.max(0, Math.min(100, value)) + "%";
+    }
+
+    function renderStats() {
+      setText("posted", `${CONFIG.postedThisWeek}/${CONFIG.weeklyTarget}`);
+      setText("fear", `${CONFIG.fearMeter}%`);
+      setText("streak", CONFIG.creatorStreak);
+
+      setWidth("postedBar", (CONFIG.postedThisWeek / CONFIG.weeklyTarget) * 100);
+      setWidth("fearBar", CONFIG.fearMeter);
+      setWidth("streakBar", (CONFIG.creatorStreak / CONFIG.streakGoal) * 100);
+
+      Object.entries(CONFIG.pipeline).forEach(([key, value]) => setText(key, value));
+    }
+
+    function renderCalendar() {
+      const calendar = document.getElementById("calendar");
+      calendar.innerHTML = "";
+      CONFIG.last30Days.forEach(status => {
+        const div = document.createElement("div");
+        div.className = "day";
+        if (status === "p") div.classList.add("done");
+        if (status === "c") div.classList.add("mid");
+        if (status === "m") div.classList.add("miss");
+        calendar.appendChild(div);
+      });
+    }
+
+    function newMission() {
+      const m = missions[Math.floor(Math.random() * missions.length)];
+      document.getElementById("mission").textContent = m;
+    }
+
+    async function copyMission() {
+      const text = document.getElementById("mission").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {}
+    }
+
+    function getIdeas() {
+      return JSON.parse(localStorage.getItem("creatorHookVault") || "[]");
+    }
+
+    function saveIdeas(ideas) {
+      localStorage.setItem("creatorHookVault", JSON.stringify(ideas));
+    }
+
+    function addIdea() {
+      const text = document.getElementById("newIdea").value.trim();
+      const type = document.getElementById("ideaType").value;
+      if (!text) return;
+      const ideas = getIdeas();
+      ideas.unshift({ text, type, created: new Date().toLocaleDateString() });
+      saveIdeas(ideas.slice(0, 20));
+      document.getElementById("newIdea").value = "";
+      renderIdeas();
+    }
+
+    function removeIdea(index) {
+      const ideas = getIdeas();
+      ideas.splice(index, 1);
+      saveIdeas(ideas);
+      renderIdeas();
+    }
+
+    function renderIdeas() {
+      const box = document.getElementById("ideaList");
+      const ideas = getIdeas();
+      box.innerHTML = ideas.length ? "" : '<div class="pill">No saved hooks yet. Add your first one.</div>';
+      ideas.forEach((idea, index) => {
+        const div = document.createElement("div");
+        div.className = "idea";
+        div.innerHTML = `<div>${idea.text}<br/><small>${idea.type}</small></div><button class="ghost" style="margin:0;padding:6px 8px" onclick="removeIdea(${index})">×</button>`;
+        box.appendChild(div);
+      });
+    }
+
+    renderStats();
+    renderCalendar();
+    newMission();
+    renderIdeas();
+  </script>
+</body>
+</html>
